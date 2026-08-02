@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Generate secure and customizable random passwords."
+    >
+
+    <title>Secure Password Generator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="password-card">
+        <div class="header">
+            <div class="logo">PG</div>
+
+            <div>
+                <p class="subtitle">Security Tool</p>
+                <h1>Password Generator</h1>
+            </div>
+        </div>
+
+        <p class="description">
+            Create strong and secure passwords instantly.
+        </p>
+
+        <div class="password-display">
+            <input
+                type="text"
+                id="password"
+                placeholder="Your password will appear here"
+                readonly
+                aria-label="Generated password"
+            >
+
+            <button
+                type="button"
+                id="copy"
+                class="icon-button"
+                title="Copy password"
+                aria-label="Copy password"
+            >
+                Copy
+            </button>
+        </div>
+
+        <div class="strength-section">
+            <div class="strength-header">
+                <span>Password strength</span>
+                <span id="strengthText">Not generated</span>
+            </div>
+
+            <div class="strength-bar">
+                <div id="strengthFill"></div>
+            </div>
+        </div>
+
+        <section class="settings">
+            <div class="length-setting">
+                <div class="setting-header">
+                    <label for="length">Password length</label>
+                    <span id="lengthValue">12</span>
+                </div>
+
+                <input
+                    type="range"
+                    id="length"
+                    min="4"
+                    max="32"
+                    value="12"
+                >
+
+                <div class="range-labels">
+                    <span>4</span>
+                    <span>32</span>
+                </div>
+            </div>
+
+            <div class="options-grid">
+                <label class="option">
+                    <input type="checkbox" id="uppercase" checked>
+                    <span class="custom-checkbox"></span>
+                    <span>Uppercase</span>
+                </label>
+
+                <label class="option">
+                    <input type="checkbox" id="lowercase" checked>
+                    <span class="custom-checkbox"></span>
+                    <span>Lowercase</span>
+                </label>
+
+                <label class="option">
+                    <input type="checkbox" id="numbers" checked>
+                    <span class="custom-checkbox"></span>
+                    <span>Numbers</span>
+                </label>
+
+                <label class="option">
+                    <input type="checkbox" id="symbols" checked>
+                    <span class="custom-checkbox"></span>
+                    <span>Symbols</span>
+                </label>
+            </div>
+        </section>
+
+        <p id="message" class="message" aria-live="polite"></p>
+
+        <button type="button" id="generate" class="generate-button">
+            Generate Password
+        </button>
+
+        <p class="security-note">
+            Passwords are generated securely inside your browser.
+        </p>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>
